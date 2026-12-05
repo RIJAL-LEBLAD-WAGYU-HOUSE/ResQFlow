@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#232525" />
+    <title>ResQFlow · Poste de régulation</title>
+    <link rel="stylesheet" href="/static/dispatch.css" />
+    <script defer src="/static/map.js"></script>
+    <script defer src="/static/medflow.js"></script>
+    <script defer src="/static/inspector.js"></script>
+    <script defer src="/static/dashboard.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand">
+        <i class="mark" aria-hidden="true"></i><b>ResQFlow</b>
+      </div>
+      <span class="mast-title">Poste de régulation</span>
+      <button class="capacity-button" id="open-capacity" aria-haspopup="dialog">
+        Capacités
+      </button>
+      <div class="connection">
+        <i id="signal"></i
+        ><strong id="connection" role="status">Connexion…</strong
+        ><time id="sync" title="Dernière lecture de MariaDB"></time>
+      </div>
+    </header>
+    <main>
+      <aside aria-label="File opérationnelle">
+        <nav aria-label="Panneaux">
+          <button data-tab="incidents" aria-pressed="true">
+            Incidents <span id="icount">–</span></button
+          ><button data-tab="teams" aria-pressed="false">
+            Équipes <span id="tcount">–</span>
+          </button>
+        </nav>
+        <div class="side-title">
+          <h1 id="list-title">File de priorité</h1>
+          <label class="search"
+            ><i aria-hidden="true"></i
+            ><input
+              id="search"
+              type="search"
+              aria-label="Rechercher dans la liste"
+              placeholder="Rechercher un incident…"
+          /></label>
+          <label class="filter"
+            ><span id="filter-label">Priorité</span
+            ><select id="filter"></select
+          ></label>
+        </div>
+        <div id="list" class="list"></div>
+        <section class="coverage">
+          <h2>Couverture ambulancière</h2>
+          <dl>
+            <div>
+              <dt>Disponibles</dt>
+              <dd id="available">–</dd>
+            </div>
+            <div>
+              <dt>Après propositions</dt>
+              <dd id="remaining">–</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+      <section class="workspace" aria-label="Carte opérationnelle de Khouribga">
+        <div class="map-heading">
+          <div>
+            <h2>Carte opérationnelle</h2>
+            <span>Khouribga, Maroc</span>
+          </div>
+          <button
+            id="roads"
+            aria-pressed="true"
+            title="Afficher ou masquer les liaisons du scénario"
+          >
+            <i aria-hidden="true"></i>Liaisons simulées
+          </button>
+        </div>
+        <div class="map" id="map">
+          <canvas
+            aria-label="Fond routier de Khouribga et liaisons simulées entre quartiers"
+          ></canvas>
+          <div class="maptools">
+            <button id="zoom-in" aria-label="Agrandir la carte">+</button
+            ><button id="zoom-out" aria-label="Réduire la carte">−</button
+            ><button id="fit" aria-label="Recadrer la carte" title="Recadrer">
+              ⌖
+            </button>
+          </div>
+          <span class="north" aria-label="Nord en haut">▲<br />N</span>
+        </div>
+        <div class="map-foot">
+          <span><i class="key street"></i>Voirie OSM</span
+          ><span><i class="key edge"></i>Liaison simulée</span
+          ><span><i class="key selected"></i>Trajet simulé</span
+          ><span><i class="key slow"></i>Ralentie</span
+          ><span><i class="key shut"></i>Bloquée</span>
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener"
+            >© OpenStreetMap</a
+          >
+        </div>
+      </section>
+      <section class="inspector" aria-label="Inspecteur">
+        <header><h2 id="inspector-title">Dossier d’intervention</h2></header>
+        <div id="details" class="details"></div>
+      </section>
+    </main>
+    <dialog id="capacity-board" aria-labelledby="capacity-title">
+      <header>
+        <h2 id="capacity-title">Capacités des secours</h2>
+        <form method="dialog"><button autofocus>Fermer</button></form>
+      </header>
+      <div id="capacity-content"></div>
+    </dialog>
+  </body>
+</html>

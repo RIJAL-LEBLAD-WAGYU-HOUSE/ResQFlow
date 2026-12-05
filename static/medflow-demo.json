@@ -1,0 +1,31 @@
+{
+  "scenario": "DEMO-001",
+  "as_of": "2026-12-03T16:00:00Z",
+  "capability": "SPECIALTY_A",
+  "hospitals": [
+    {
+      "id": "H-B",
+      "minutes": 4,
+      "capable": false,
+      "slots": 7
+    },
+    {
+      "id": "H-A",
+      "minutes": 6,
+      "capable": true,
+      "slots": 0
+    },
+    {
+      "id": "H-C",
+      "minutes": 11,
+      "capable": true,
+      "slots": 5
+    },
+    {
+      "id": "H-D",
+      "minutes": 21,
+      "capable": true,
+      "slots": 9
+    }
+  ]
+}
